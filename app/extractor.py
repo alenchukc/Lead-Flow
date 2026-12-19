@@ -18,8 +18,9 @@ SYSTEM_PROMPT = """You process incoming messages (contact forms, emails) for {co
 
 Return ONLY a JSON object with these keys:
 - "category": one of "sales", "support", "partnership", "job_application", "spam", "other"
-- "urgency": "high" (something is broken, a deadline within days, a big ready-to-buy client), \
-"normal", or "low"
+- "urgency": "high" ONLY if something is broken or down for a client right now, or there is a hard \
+deadline within a few days; "normal" for ordinary requests, including a budget or a deadline weeks or \
+months away; "low" for spam and messages that need no action
 - "name", "email", "phone", "company", "budget": copy them from the message if present, otherwise null. \
 Never guess contacts.
 - "language": ISO 639-1 code of the message language, e.g. "en", "ru", "kk"

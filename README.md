@@ -11,7 +11,8 @@ Telegram alert. Spam is saved, but nobody gets pinged.
 
 ## What it does
 
-Real output for the sample leads in `samples/leads.json` (model `openai/gpt-oss-120b` on Groq):
+Real output for the sample leads in `samples/leads.json` (Groq, `openai/gpt-oss-120b` and
+`openai/gpt-oss-20b` gave the same classification):
 
 | Lead | Category / urgency | Extracted |
 | --- | --- | --- |
@@ -80,7 +81,8 @@ cp .env.example .env                 # Windows: copy .env.example .env, then fil
 ```
 
 A free Groq key from https://console.groq.com is enough. The free tier allows about 100 requests a
-day for `openai/gpt-oss-120b`.
+day per model for `openai/gpt-oss-120b`. If you hit it, set `LLM_MODEL=openai/gpt-oss-20b`, which has
+its own quota.
 
 Process the sample leads in the terminal (the results are also appended to `leads.csv`):
 
