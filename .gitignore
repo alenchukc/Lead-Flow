@@ -1,0 +1,17 @@
+# secrets
+.env
+service_account.json
+
+# local data
+*.csv
+*.db
+
+# python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+
+# private task notes
+TASK*.md

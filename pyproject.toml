@@ -1,0 +1,9 @@
+[project]
+name = "leadflow"
+version = "1.0.0"
+description = "AI processing of incoming leads: classify, extract contacts, draft a reply, alert the team"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
