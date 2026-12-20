@@ -72,9 +72,9 @@ OpenAI, Gemini and OpenRouter), Telegram Bot API, Google Sheets API (gspread), p
 
 ## Quick start
 
-Clone this repository, then in its folder:
-
 ```bash
+git clone https://github.com/alenchukc/Lead-Flow.git
+cd Lead-Flow
 python -m venv .venv
 source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
