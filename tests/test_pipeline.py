@@ -72,6 +72,12 @@ def test_messy_model_output_is_normalised(pipeline_factory):
     assert len(a.summary) == 400
 
 
+def test_numeric_budget_is_accepted_without_a_retry(pipeline_factory):
+    pipeline, llm, _, _ = pipeline_factory({**SALES, "budget": 3000})
+    assert pipeline.process(SALES_TEXT).analysis.budget == "3000"
+    assert len(llm.calls) == 1
+
+
 def test_hallucinated_contacts_are_dropped():
     analysis = LeadAnalysis(**{**SALES, "email": "mark@gmail.com", "phone": "+7 777 123 45 67"})
     checked = verify_contacts(analysis, SALES_TEXT)

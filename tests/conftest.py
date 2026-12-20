@@ -40,14 +40,15 @@ SALES_TEXT = (
 )
 
 
-def make_pipeline(tmp_path, *outputs):
+def make_pipeline(tmp_path, *outputs, team_language="en"):
     llm = ScriptedLLM(*outputs)
     notifier = FakeNotifier()
     storage = CsvStorage(str(tmp_path / "leads.csv"))
-    pipeline = LeadPipeline(LeadExtractor(llm, "Test Studio", "a web studio"), storage, notifier)
+    extractor = LeadExtractor(llm, "Test Studio", "a web studio", team_language)
+    pipeline = LeadPipeline(extractor, storage, notifier, team_language)
     return pipeline, llm, notifier, storage
 
 
 @pytest.fixture
 def pipeline_factory(tmp_path):
-    return lambda *outputs: make_pipeline(tmp_path, *outputs)
+    return lambda *outputs, team_language="en": make_pipeline(tmp_path, *outputs, team_language=team_language)

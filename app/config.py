@@ -20,6 +20,10 @@ class Settings:
     company_name: str = "Northwind Web Studio"
     company_description: str = "a small studio that builds websites and online stores"
 
+    # Language of everything the team reads (alerts, summary): "en" or "ru".
+    # Reply drafts are always in the client's language.
+    team_language: str = "en"
+
     # "csv" (default, no setup) or "sheets" (Google Sheets)
     storage: str = "csv"
     csv_path: str = "leads.csv"
@@ -34,9 +38,14 @@ class Settings:
     api_key: str = ""
 
 
+TEAM_LANGUAGES = ("en", "ru")
+
+
 def get_settings() -> Settings:
     env = os.environ.get
+    team_language = env("TEAM_LANGUAGE", "en").strip().lower()
     return Settings(
+        team_language=team_language if team_language in TEAM_LANGUAGES else "en",
         llm_api_key=env("LLM_API_KEY", ""),
         llm_base_url=env("LLM_BASE_URL", ""),
         llm_model=env("LLM_MODEL", "gpt-4o-mini"),

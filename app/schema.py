@@ -56,6 +56,8 @@ class LeadAnalysis(BaseModel):
     @field_validator("name", "email", "phone", "company", "budget", mode="before")
     @classmethod
     def empty_to_none(cls, value):
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            value = str(value)  # e.g. "budget": 3000
         if isinstance(value, str) and value.strip().lower() in {"", "null", "none", "n/a", "unknown"}:
             return None
         return value.strip() if isinstance(value, str) else value

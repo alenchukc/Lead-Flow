@@ -41,9 +41,10 @@ def build_pipeline(settings: Settings) -> LeadPipeline:
     else:
         storage = CsvStorage(settings.csv_path)
     return LeadPipeline(
-        extractor=LeadExtractor(llm, settings.company_name, settings.company_description),
+        extractor=LeadExtractor(llm, settings.company_name, settings.company_description, settings.team_language),
         storage=storage,
         notifier=TelegramNotifier(settings.telegram_bot_token, settings.telegram_chat_id),
+        team_language=settings.team_language,
     )
 
 

@@ -85,6 +85,8 @@ A free Groq key from https://console.groq.com is enough. The free tier allows ab
 day per model for `openai/gpt-oss-120b`. If you hit it, set `LLM_MODEL=openai/gpt-oss-20b`, which has
 its own quota.
 
+`TEAM_LANGUAGE=en` or `ru` sets the language of Telegram alerts and summaries for the team; the reply draft always stays in the client's language.
+
 Process the sample leads in the terminal (the results are also appended to `leads.csv`):
 
 ```bash
@@ -159,5 +161,5 @@ app/
   demo_page.py      the demo form
 samples/leads.json  six sample leads
 cli.py              process the samples in the terminal
-tests/              21 tests, LLM and Telegram mocked
+tests/              25 tests, LLM and Telegram mocked
 ```
